@@ -22,8 +22,8 @@ from custom_components.deepseek.diagnostics import async_get_config_entry_diagno
 
 from .conftest import FakeDeepSeek, text_answer, tool_answer
 
-AI_TASK = "ai_task.deepseek_ai_task"
-AGENT = "conversation.deepseek_conversation"
+AI_TASK = "ai_task.deepseek"
+AGENT = "conversation.deepseek"
 
 
 def status_error(code: int, cls: type[openai.APIStatusError] = openai.APIStatusError) -> openai.APIStatusError:
