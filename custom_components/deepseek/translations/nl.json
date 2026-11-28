@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Maak een API-sleutel op platform.deepseek.com (API keys) en zet wat tegoed op het account (Top up).",
+        "data": { "api_key": "API-sleutel" },
+        "data_description": { "api_key": "De sleutel van platform.deepseek.com, begint met sk-" }
+      },
+      "reauth_confirm": {
+        "description": "DeepSeek accepteert de API-sleutel niet meer. Vul een nieuwe in.",
+        "data": { "api_key": "API-sleutel" }
+      },
+      "reconfigure": {
+        "description": "Gebruik een andere DeepSeek API-sleutel.",
+        "data": { "api_key": "API-sleutel" }
+      }
+    },
+    "error": {
+      "cannot_connect": "DeepSeek is niet bereikbaar",
+      "invalid_auth": "DeepSeek accepteert deze API-sleutel niet",
+      "unknown": "Onverwachte fout"
+    },
+    "abort": {
+      "already_configured": "Deze API-sleutel is al toegevoegd",
+      "reauth_successful": "De nieuwe API-sleutel werkt",
+      "reconfigure_successful": "De nieuwe API-sleutel werkt"
+    }
+  },
+  "config_subentries": {
+    "conversation": {
+      "initiate_flow": { "user": "Gespreksagent toevoegen", "reconfigure": "Gespreksagent aanpassen" },
+      "entry_type": "Gespreksagent",
+      "step": {
+        "init": {
+          "data": {
+            "name": "Naam",
+            "model": "Model",
+            "reasoning_effort": "Nadenken",
+            "prompt": "Instructies",
+            "llm_hass_api": "Home Assistant bedienen",
+            "temperature": "Temperatuur",
+            "max_tokens": "Maximale lengte van het antwoord (tokens)"
+          },
+          "data_description": {
+            "model": "deepseek-flash is snel en goedkoop; deepseek-v4-pro is groter en kost drie tot vier keer zoveel",
+            "reasoning_effort": "Uit antwoordt meteen. Laag, hoog en maximaal laten het model eerst nadenken: beter bij moeilijke vragen, trager, en het nadenken wordt als uitvoer betaald",
+            "prompt": "Hoe de agent zich gedraagt. Templates werken hier",
+            "llm_hass_api": "Wat de agent in Home Assistant mag zien en bedienen",
+            "temperature": "Hoger is gevarieerder, lager voorspelbaarder. Alleen gebruikt met nadenken uit"
+          }
+        }
+      },
+      "abort": {
+        "entry_not_loaded": "DeepSeek is nu niet ingesteld; controleer de integratie",
+        "reconfigure_successful": "Opgeslagen"
+      }
+    },
+    "ai_task_data": {
+      "initiate_flow": { "user": "AI-taak toevoegen", "reconfigure": "AI-taak aanpassen" },
+      "entry_type": "AI-taak",
+      "step": {
+        "init": {
+          "data": {
+            "name": "Naam",
+            "model": "Model",
+            "reasoning_effort": "Nadenken",
+            "max_tokens": "Maximale lengte van het antwoord (tokens)"
+          },
+          "data_description": {
+            "model": "deepseek-flash is snel en goedkoop; deepseek-v4-pro is groter en kost drie tot vier keer zoveel",
+            "reasoning_effort": "Uit is goed voor sorteren en gegevens eruit halen. Laag, hoog en maximaal laten het model eerst nadenken: trager, en het nadenken wordt als uitvoer betaald"
+          }
+        }
+      },
+      "abort": {
+        "entry_not_loaded": "DeepSeek is nu niet ingesteld; controleer de integratie",
+        "reconfigure_successful": "Opgeslagen"
+      }
+    }
+  },
+  "selector": {
+    "reasoning_effort": {
+      "options": { "none": "Uit", "low": "Laag", "high": "Hoog", "max": "Maximaal" }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": { "name": "Tegoed" }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": { "message": "DeepSeek accepteert de API-sleutel niet; vul een nieuwe in" },
+    "cannot_connect": { "message": "DeepSeek is niet bereikbaar" },
+    "api_error": { "message": "DeepSeek gaf een fout: {error}" },
+    "insufficient_balance": { "message": "Het DeepSeek-account heeft geen tegoed meer; waardeer het op via platform.deepseek.com" },
+    "rate_limited": { "message": "DeepSeek krijgt te veel verzoeken met deze sleutel; probeer het zo opnieuw" },
+    "overloaded": { "message": "DeepSeek is nu overbelast; probeer het zo opnieuw" },
+    "empty_response": { "message": "DeepSeek gaf geen antwoord" },
+    "invalid_structure": { "message": "Het antwoord van DeepSeek paste niet in de gevraagde structuur: {error}" },
+    "tool_args_parse_error": { "message": "DeepSeek vroeg om een tool met argumenten die niet te lezen zijn: {error}" }
+  }
+}

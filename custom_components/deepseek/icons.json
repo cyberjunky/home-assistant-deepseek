@@ -1,0 +1,7 @@
+{
+  "entity": {
+    "sensor": {
+      "balance": { "default": "mdi:wallet" }
+    }
+  }
+}
