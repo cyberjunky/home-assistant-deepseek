@@ -1,9 +1,16 @@
 pytest-homeassistant-custom-component==0.13.375
 openai==3.26.0
+# What conversation and ai_task (and through it camera) need, at Home Assistant 2026.10.4's versions
+gazetteer-matcher==1.1.0
 hassil==3.12.1
 home-assistant-intents==2026.10.6
 pymicro-vad==1.0.1
 pyspeex-noise==1.0.2
-gazetteer-matcher==1.1.0
+PyTurboJPEG==1.8.3
+SQLAlchemy==2.0.54
+fnv-hash-fast==2.0.3
+ha-ffmpeg==3.2.2
+mutagen==1.48.1
+psutil-home-assistant==0.0.1
 pytest-asyncio
 pytest-cov
