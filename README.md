@@ -62,13 +62,14 @@ the type *Integration*, install **DeepSeek**, and restart Home Assistant.
 2. In Home Assistant: **Settings → Devices & services → Add integration → DeepSeek**, and paste the
    key.
 
-That adds `conversation.deepseek_conversation`, `ai_task.deepseek_ai_task` and
-`sensor.deepseek_account_balance`.
+That adds `conversation.deepseek`, `ai_task.deepseek` and `sensor.deepseek_account_balance`.
+Home Assistant puts the area in front when you give the devices one: in an area *AI* they are
+`ai_task.ai_deepseek` and so on.
 
-- **Assist:** **Settings → Voice assistants**, pick an assistant, and choose *DeepSeek Conversation*
-  as its conversation agent.
-- **Apps and automations that use AI Task** find `ai_task.deepseek_ai_task` by themselves, or
-  name it as their AI Task entity. In **Settings → System → General → AI suggestions** you can make
+- **Assist:** **Settings → Voice assistants**, pick an assistant, and choose *DeepSeek* as its
+  conversation agent.
+- **Apps and automations that use AI Task** find `ai_task.deepseek` by themselves, or name it as
+  their AI Task entity. In **Settings → System → General → AI suggestions** you can make
   it Home Assistant's default AI Task.
 
 ### Settings per conversation agent or AI Task

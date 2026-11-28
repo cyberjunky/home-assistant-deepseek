@@ -14,8 +14,9 @@ CONF_REASONING_EFFORT = "reasoning_effort"
 CONF_MAX_TOKENS = "max_tokens"
 CONF_TEMPERATURE = "temperature"
 
-DEFAULT_CONVERSATION_NAME = "DeepSeek Conversation"
-DEFAULT_AI_TASK_NAME = "DeepSeek AI Task"
+# Just the name: "AI Task" or "Conversation" would only repeat the entity's domain in its id
+DEFAULT_CONVERSATION_NAME = "DeepSeek"
+DEFAULT_AI_TASK_NAME = "DeepSeek"
 
 # deepseek-flash is DeepSeek's fast and cheap model (V4.1 Flash); deepseek-v4-pro the large one
 DEFAULT_MODEL = "deepseek-flash"
