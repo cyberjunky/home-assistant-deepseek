@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Make an API key at platform.deepseek.com (API keys) and put some credit on the account (Top up).",
+        "data": { "api_key": "API key" },
+        "data_description": { "api_key": "The key from platform.deepseek.com, starting with sk-" }
+      },
+      "reauth_confirm": {
+        "description": "DeepSeek no longer accepts the API key. Enter a new one.",
+        "data": { "api_key": "API key" }
+      },
+      "reconfigure": {
+        "description": "Use another DeepSeek API key.",
+        "data": { "api_key": "API key" }
+      }
+    },
+    "error": {
+      "cannot_connect": "DeepSeek can't be reached",
+      "invalid_auth": "DeepSeek doesn't accept this API key",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This API key is already added",
+      "reauth_successful": "The new API key works",
+      "reconfigure_successful": "The new API key works"
+    }
+  },
+  "config_subentries": {
+    "conversation": {
+      "initiate_flow": { "user": "Add conversation agent", "reconfigure": "Reconfigure conversation agent" },
+      "entry_type": "Conversation agent",
+      "step": {
+        "init": {
+          "data": {
+            "name": "Name",
+            "model": "Model",
+            "reasoning_effort": "Thinking",
+            "prompt": "Instructions",
+            "llm_hass_api": "Control Home Assistant",
+            "temperature": "Temperature",
+            "max_tokens": "Maximum answer length (tokens)"
+          },
+          "data_description": {
+            "model": "deepseek-flash is fast and cheap; deepseek-v4-pro is larger and costs three to four times as much",
+            "reasoning_effort": "Off answers at once. Low, high and max let the model think first: better on hard questions, slower, and the thinking is paid as output",
+            "prompt": "How the agent should behave. Templates work here",
+            "llm_hass_api": "What the agent may see and control in Home Assistant",
+            "temperature": "Higher is more varied, lower more predictable. Only used with thinking off"
+          }
+        }
+      },
+      "abort": {
+        "entry_not_loaded": "DeepSeek is not set up right now; check the integration",
+        "reconfigure_successful": "Saved"
+      }
+    },
+    "ai_task_data": {
+      "initiate_flow": { "user": "Add AI Task", "reconfigure": "Reconfigure AI Task" },
+      "entry_type": "AI Task",
+      "step": {
+        "init": {
+          "data": {
+            "name": "Name",
+            "model": "Model",
+            "reasoning_effort": "Thinking",
+            "max_tokens": "Maximum answer length (tokens)"
+          },
+          "data_description": {
+            "model": "deepseek-flash is fast and cheap; deepseek-v4-pro is larger and costs three to four times as much",
+            "reasoning_effort": "Off is right for sorting and extracting data. Low, high and max let the model think first: slower, and the thinking is paid as output"
+          }
+        }
+      },
+      "abort": {
+        "entry_not_loaded": "DeepSeek is not set up right now; check the integration",
+        "reconfigure_successful": "Saved"
+      }
+    }
+  },
+  "selector": {
+    "reasoning_effort": {
+      "options": { "none": "Off", "low": "Low", "high": "High", "max": "Maximum" }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "balance": { "name": "Balance" }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": { "message": "DeepSeek doesn't accept the API key; enter a new one" },
+    "cannot_connect": { "message": "DeepSeek can't be reached" },
+    "api_error": { "message": "DeepSeek gave an error: {error}" },
+    "insufficient_balance": { "message": "The DeepSeek account is out of credit; top it up at platform.deepseek.com" },
+    "rate_limited": { "message": "DeepSeek is getting too many requests from this key; try again shortly" },
+    "overloaded": { "message": "DeepSeek is overloaded right now; try again shortly" },
+    "empty_response": { "message": "DeepSeek gave no answer" },
+    "invalid_structure": { "message": "DeepSeek's answer did not fit the requested structure: {error}" },
+    "tool_args_parse_error": { "message": "DeepSeek asked for a tool with arguments that can't be read: {error}" }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "domain": "deepseek",
+  "name": "DeepSeek",
+  "after_dependencies": ["assist_pipeline", "intent"],
+  "codeowners": ["@cyberjunky"],
+  "config_flow": true,
+  "dependencies": ["conversation"],
+  "documentation": "https://github.com/cyberjunky/home-assistant-deepseek",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/cyberjunky/home-assistant-deepseek/issues",
+  "loggers": ["openai"],
+  "requirements": ["openai>=1.99.0"],
+  "version": "0.1.0"
+}
