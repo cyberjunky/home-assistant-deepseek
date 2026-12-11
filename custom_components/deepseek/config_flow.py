@@ -27,6 +27,9 @@ from homeassistant.helpers.selector import (
     SelectSelectorConfig,
     SelectSelectorMode,
     TemplateSelector,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 from openai import APIConnectionError, APITimeoutError, AuthenticationError, OpenAIError
 
@@ -49,7 +52,13 @@ from .const import (
     RECOMMENDED_CONVERSATION_OPTIONS,
 )
 
-KEY_SCHEMA = probatio.Schema({probatio.Required(probatio.Secret(CONF_API_KEY)): str})
+KEY_SCHEMA = probatio.Schema(
+    {
+        probatio.Required(probatio.Secret(CONF_API_KEY)): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        )
+    }
+)
 
 
 async def _validate_key(hass: HomeAssistant, api_key: str) -> str | None:
