@@ -53,11 +53,7 @@ from .const import (
 )
 
 KEY_SCHEMA = probatio.Schema(
-    {
-        probatio.Required(probatio.Secret(CONF_API_KEY)): TextSelector(
-            TextSelectorConfig(type=TextSelectorType.PASSWORD)
-        )
-    }
+    {probatio.Required(probatio.Secret(CONF_API_KEY)): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))}
 )
 
 
