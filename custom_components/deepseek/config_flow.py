@@ -108,6 +108,13 @@ class DeepSeekConfigFlow(ConfigFlow, domain=DOMAIN):
             errors["base"] = error
         return self.async_show_form(step_id="user", data_schema=KEY_SCHEMA, errors=errors)
 
+    @callback
+    def _async_save(self, entry: ConfigEntry, data: dict[str, Any]) -> ConfigFlowResult:
+        """Save the new key; a loaded entry reloads itself when it changes."""
+        if entry.update_listeners:
+            return self.async_update_and_abort(entry, data_updates=data)
+        return self.async_update_reload_and_abort(entry, data_updates=data)
+
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
         return await self.async_step_reauth_confirm()
 
@@ -116,7 +123,7 @@ class DeepSeekConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             if not (error := await _validate_key(self.hass, user_input[CONF_API_KEY])):
-                return self.async_update_reload_and_abort(self._get_reauth_entry(), data_updates=user_input)
+                return self._async_save(self._get_reauth_entry(), user_input)
             errors["base"] = error
         return self.async_show_form(step_id="reauth_confirm", data_schema=KEY_SCHEMA, errors=errors)
 
@@ -125,7 +132,7 @@ class DeepSeekConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
         if user_input is not None:
             if not (error := await _validate_key(self.hass, user_input[CONF_API_KEY])):
-                return self.async_update_reload_and_abort(self._get_reconfigure_entry(), data_updates=user_input)
+                return self._async_save(self._get_reconfigure_entry(), user_input)
             errors["base"] = error
         return self.async_show_form(step_id="reconfigure", data_schema=KEY_SCHEMA, errors=errors)
 

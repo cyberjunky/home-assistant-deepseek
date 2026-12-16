@@ -60,7 +60,9 @@ async def test_same_key_twice(hass: HomeAssistant, config_entry: MockConfigEntry
     assert result["reason"] == "already_configured"
 
 
-async def test_reauth(hass: HomeAssistant, config_entry: MockConfigEntry, deepseek: FakeDeepSeek) -> None:
+async def test_reauth(
+    hass: HomeAssistant, config_entry: MockConfigEntry, deepseek: FakeDeepSeek, caplog: pytest.LogCaptureFixture
+) -> None:
     config_entry.add_to_hass(hass)
     await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()
@@ -75,9 +77,12 @@ async def test_reauth(hass: HomeAssistant, config_entry: MockConfigEntry, deepse
     assert result["reason"] == "reauth_successful"
     assert config_entry.data["api_key"] == "sk-fresh"
     await hass.async_block_till_done()
+    assert "has an update listener" not in caplog.text
 
 
-async def test_reconfigure(hass: HomeAssistant, config_entry: MockConfigEntry, deepseek: FakeDeepSeek) -> None:
+async def test_reconfigure(
+    hass: HomeAssistant, config_entry: MockConfigEntry, deepseek: FakeDeepSeek, caplog: pytest.LogCaptureFixture
+) -> None:
     config_entry.add_to_hass(hass)
     await hass.config_entries.async_setup(config_entry.entry_id)
     await hass.async_block_till_done()
@@ -86,6 +91,7 @@ async def test_reconfigure(hass: HomeAssistant, config_entry: MockConfigEntry, d
     assert result["reason"] == "reconfigure_successful"
     assert config_entry.data["api_key"] == "sk-other"
     await hass.async_block_till_done()
+    assert "has an update listener" not in caplog.text
 
 
 async def test_add_and_change_an_ai_task(
